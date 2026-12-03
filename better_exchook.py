@@ -1681,6 +1681,8 @@ def get_func_str_from_code_object(co, frame=None):
     :return: co.co_name as fallback, but maybe sth better like the full func name if possible
     :rtype: str
     """
+    if hasattr(co, "co_qualname"):  # Python >=3.11
+        return co.co_qualname
     f = get_func_from_code_object(co, frame=frame)
     if f:
         if hasattr(f, "__qualname__"):
